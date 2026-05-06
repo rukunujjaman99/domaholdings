@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Project Status — DOMA Holding Group</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+.status-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border:1px solid var(--border-sub);border-radius:var(--r-xl);overflow:hidden;margin-bottom:36px}
+.ss-item{padding:28px 22px;text-align:center;border-right:1px solid var(--border-sub);transition:var(--ease)}
+.ss-item:last-child{border-right:none}
+.ss-item:hover{background:rgba(188,132,43,.04)}
+.ss-num{font-family:var(--f-display);font-size:clamp(28px,3.5vw,44px);font-weight:800;display:block;margin-bottom:5px}
+.ss-lbl{font-family:var(--f-accent);font-size:11px;color:var(--grey);letter-spacing:1.5px;text-transform:uppercase}
+.investor-login{background:linear-gradient(135deg,var(--navy-dk),var(--card2));border:1px solid var(--border);border-radius:var(--r-xl);padding:32px;margin-bottom:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.il-info h3{font-family:var(--f-display);font-size:18px;font-weight:700;margin-bottom:6px}
+.il-info p{font-size:13px;color:var(--grey)}
+.il-actions{display:flex;gap:10px;flex-wrap:wrap}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.ftab{padding:8px 18px;border-radius:100px;font-family:var(--f-accent);font-size:12px;font-weight:600;color:var(--grey);border:1px solid var(--border-sub);background:transparent;cursor:pointer;transition:var(--ease);display:inline-flex;align-items:center;gap:7px}
+.ftab:hover{color:var(--white);border-color:rgba(255,255,255,.2)}
+.ftab.on{background:var(--gold);color:var(--white);border-color:var(--gold);box-shadow:0 4px 14px rgba(188,132,43,.3)}
+.ftab .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+.status-card{background:var(--card);border:1px solid var(--border-sub);border-radius:var(--r-lg);margin-bottom:16px;overflow:hidden;transition:var(--ease)}
+.status-card:hover{border-color:var(--border)}
+.sc-header{display:grid;grid-template-columns:auto 1fr auto auto;gap:16px;align-items:center;padding:22px 24px;cursor:pointer}
+.sc-icon{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.sc-info h4{font-family:var(--f-display);font-size:16px;font-weight:700;margin-bottom:3px}
+.sc-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sc-meta span{font-size:12px;color:var(--grey);display:flex;align-items:center;gap:4px}
+.sc-meta i{color:var(--gold);font-size:10px}
+.sc-overall{text-align:center;min-width:80px}
+.sc-pct{font-family:var(--f-display);font-size:22px;font-weight:800;color:var(--gold)}
+.sc-pct-lbl{font-family:var(--f-accent);font-size:9px;color:var(--grey);letter-spacing:1px;text-transform:uppercase}
+.sc-toggle-btn{width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--border-sub);color:var(--grey);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--ease);flex-shrink:0}
+.sc-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
+.sc-body{display:none;padding:0 24px 22px;border-top:1px solid var(--border-sub)}
+.sc-body.open{display:block}
+.sc-prog-list{display:flex;flex-direction:column;gap:11px;margin-bottom:20px;margin-top:18px}
+.sc-updates{background:rgba(255,255,255,.03);border-radius:var(--r);padding:16px;border:1px solid var(--border-sub)}
+.sc-updates h5{font-family:var(--f-accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.update-item{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--border-sub)}
+.update-item:last-child{border-bottom:none}
+.update-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.update-date{font-family:var(--f-accent);font-size:11px;color:var(--gold);white-space:nowrap;margin-top:2px}
+.update-text{font-size:13px;color:var(--grey);line-height:1.65}
+@media(max-width:768px){.status-stats{grid-template-columns:repeat(2,1fr)}.ss-item{border-bottom:1px solid var(--border-sub)}.ss-item:nth-child(2n){border-right:none}.ss-item:nth-last-child(-n+2){border-bottom:none}.sc-header{grid-template-columns:auto 1fr auto}.sc-overall{display:none}.investor-login{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+<div id="navbar-placeholder"></div>
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i>Project Status</div>
+    <div class="page-hero-label">Live Tracking</div>
+    <h1>Project <span>Status Board</span></h1>
+    <p>Real-time construction progress, financial milestones, and investor updates across all active projects.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <!-- Stats bar -->
+    <div class="status-stats" data-anim="up">
+      <div class="ss-item"><span class="ss-num counter-num" style="color:var(--gold)" data-target="48" data-suffix="+">48+</span><div class="ss-lbl">Total Projects</div></div>
+      <div class="ss-item"><span class="ss-num counter-num" style="color:#22c55e" data-target="32" data-suffix="+">32+</span><div class="ss-lbl">On Schedule</div></div>
+      <div class="ss-item"><span class="ss-num counter-num" style="color:#fbbf24" data-target="12">12</span><div class="ss-lbl">Completed This Year</div></div>
+      <div class="ss-item"><span class="ss-num counter-num" style="color:#818cf8" data-target="8">8</span><div class="ss-lbl">In Planning</div></div>
+    </div>
+
+    <!-- Investor login -->
+    <div class="investor-login" data-anim="up">
+      <div class="il-info">
+        <h3><i class="bi bi-shield-lock-fill" style="color:var(--gold)"></i> Investor Portal Access</h3>
+        <p>Log in to view your personalised portfolio dashboard, financial reports, IRR tracking, and exclusive investor updates.</p>
+      </div>
+      <div class="il-actions">
+        <a href="contact.html" class="btn btn-gold"><i class="bi bi-box-arrow-in-right"></i> Log In to Portal</a>
+        <a href="contact.html" class="btn btn-outline"><i class="bi bi-person-plus"></i> Register as Investor</a>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs" data-anim="up">
+      <button class="ftab on" data-f="all"><i class="bi bi-grid"></i> All Projects</button>
+      <button class="ftab" data-f="running"><span class="dot" style="background:#22c55e"></span>Running</button>
+      <button class="ftab" data-f="completed"><span class="dot" style="background:var(--gold)"></span>Completed</button>
+      <button class="ftab" data-f="planning"><span class="dot" style="background:#818cf8"></span>Planning</button>
+      <button class="ftab" data-f="upcoming"><span class="dot" style="background:#fbbf24"></span>Upcoming</button>
+    </div>
+
+    <!-- Status cards -->
+    <div id="status-list">
+
+      <div class="status-card" data-f="running" data-anim="up" data-delay="100">
+        <div class="sc-header" onclick="toggleSC(this)">
+          <div class="sc-icon" style="background:linear-gradient(145deg,#0c2034,#1e3d58)">🏗️</div>
+          <div class="sc-info">
+            <h4>Doma Skytower</h4>
+            <div class="sc-meta"><span class="badge badge-running">Running</span><span><i class="bi bi-geo-alt-fill"></i>Gulshan, Dhaka</span><span><i class="bi bi-buildings"></i>Real Estate</span><span><i class="bi bi-calendar3"></i>Q3 2026</span></div>
+          </div>
+          <div class="sc-overall"><div class="sc-pct">74%</div><div class="sc-pct-lbl">Overall</div></div>
+          <button class="sc-toggle-btn"><i class="bi bi-chevron-down"></i></button>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prog-list">
+            <div class="progress-wrap"><div class="progress-label"><span>Structure &amp; Foundation</span><span>100%</span></div><div class="progress-track"><div class="progress-fill" data-width="100"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Facade &amp; Glazing</span><span>85%</span></div><div class="progress-track"><div class="progress-fill" data-width="85"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>MEP Systems</span><span>70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Interior Fit-Out</span><span>45%</span></div><div class="progress-track"><div class="progress-fill" data-width="45"></div></div></div>
+          </div>
+          <div class="sc-updates">
+            <h5>Latest Updates</h5>
+            <div class="update-item"><div class="update-dot" style="background:#22c55e"></div><div><div class="update-date">Jan 15, 2025</div><div class="update-text">Floor 30 concrete pour completed. Facade installation commenced on floors 22–28.</div></div></div>
+            <div class="update-item"><div class="update-dot" style="background:var(--gold)"></div><div><div class="update-date">Dec 28, 2024</div><div class="update-text">MEP rough-in work completed on floors 1–18. Electrical testing underway.</div></div></div>
+            <div class="update-item"><div class="update-dot" style="background:var(--grey)"></div><div><div class="update-date">Dec 1, 2024</div><div class="update-text">Q4 investor inspection tour completed. 98% satisfaction rating from attending investors.</div></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap"><a href="project-detail.html" class="btn btn-gold btn-sm"><i class="bi bi-eye"></i> Full Details</a><a href="#" class="btn btn-outline btn-sm"><i class="bi bi-download"></i> Download Report</a></div>
+        </div>
+      </div>
+
+      <div class="status-card" data-f="running" data-anim="up" data-delay="150">
+        <div class="sc-header" onclick="toggleSC(this)">
+          <div class="sc-icon" style="background:linear-gradient(145deg,#1a0e06,#4a2f12)">⚡</div>
+          <div class="sc-info">
+            <h4>SolarGrid 50MW — Rajshahi</h4>
+            <div class="sc-meta"><span class="badge badge-running">Running</span><span><i class="bi bi-geo-alt-fill"></i>Rajshahi</span><span><i class="bi bi-lightning-charge"></i>Clean Energy</span><span><i class="bi bi-calendar3"></i>Q4 2025</span></div>
+          </div>
+          <div class="sc-overall"><div class="sc-pct">58%</div><div class="sc-pct-lbl">Overall</div></div>
+          <button class="sc-toggle-btn"><i class="bi bi-chevron-down"></i></button>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prog-list">
+            <div class="progress-wrap"><div class="progress-label"><span>Land Preparation &amp; Roads</span><span>100%</span></div><div class="progress-track"><div class="progress-fill" data-width="100"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Panel Installation</span><span>72%</span></div><div class="progress-track"><div class="progress-fill" data-width="72"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Grid Connection</span><span>40%</span></div><div class="progress-track"><div class="progress-fill" data-width="40"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Inverter Rooms &amp; Monitoring</span><span>25%</span></div><div class="progress-track"><div class="progress-fill" data-width="25"></div></div></div>
+          </div>
+          <div class="sc-updates">
+            <h5>Latest Updates</h5>
+            <div class="update-item"><div class="update-dot" style="background:#22c55e"></div><div><div class="update-date">Jan 12, 2025</div><div class="update-text">36,000 of 50,000 panels installed. Tracker systems calibrated on Zone A and B.</div></div></div>
+            <div class="update-item"><div class="update-dot" style="background:var(--gold)"></div><div><div class="update-date">Dec 20, 2024</div><div class="update-text">Grid connection application approved by BPDB. Trenching work commenced.</div></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px"><a href="project-detail.html" class="btn btn-gold btn-sm"><i class="bi bi-eye"></i> Full Details</a><a href="#" class="btn btn-outline btn-sm"><i class="bi bi-download"></i> Download Report</a></div>
+        </div>
+      </div>
+
+      <div class="status-card" data-f="completed" data-anim="up" data-delay="200">
+        <div class="sc-header" onclick="toggleSC(this)">
+          <div class="sc-icon" style="background:linear-gradient(145deg,#0c0c1e,#282868)">💻</div>
+          <div class="sc-info">
+            <h4>FinEdge Platform — Dhaka</h4>
+            <div class="sc-meta"><span class="badge badge-completed">Completed</span><span><i class="bi bi-geo-alt-fill"></i>Dhaka</span><span><i class="bi bi-cpu"></i>Technology</span><span><i class="bi bi-trophy"></i>3.1x ROI</span></div>
+          </div>
+          <div class="sc-overall"><div class="sc-pct" style="color:#22c55e">100%</div><div class="sc-pct-lbl">Complete</div></div>
+          <button class="sc-toggle-btn"><i class="bi bi-chevron-down"></i></button>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prog-list">
+            <div class="progress-wrap"><div class="progress-label"><span>All Phases — Delivered</span><span>100%</span></div><div class="progress-track"><div class="progress-fill" data-width="100"></div></div></div>
+          </div>
+          <div class="sc-updates">
+            <h5>Project Closed</h5>
+            <div class="update-item"><div class="update-dot" style="background:#22c55e"></div><div><div class="update-date">Jun 30, 2023</div><div class="update-text">Successful exit completed. 3.1x ROI returned to investors. Platform serving 520 active SMEs.</div></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px"><a href="project-detail.html" class="btn btn-gold btn-sm"><i class="bi bi-eye"></i> Final Report</a></div>
+        </div>
+      </div>
+
+      <div class="status-card" data-f="upcoming" data-anim="up" data-delay="250">
+        <div class="sc-header" onclick="toggleSC(this)">
+          <div class="sc-icon" style="background:linear-gradient(145deg,#061310,#1a3d29)">🌿</div>
+          <div class="sc-info">
+            <h4>EcoHub Chittagong</h4>
+            <div class="sc-meta"><span class="badge badge-upcoming">Upcoming</span><span><i class="bi bi-geo-alt-fill"></i>Chittagong</span><span><i class="bi bi-truck"></i>Logistics</span><span><i class="bi bi-calendar3"></i>2025–2028</span></div>
+          </div>
+          <div class="sc-overall"><div class="sc-pct" style="color:#fbbf24">15%</div><div class="sc-pct-lbl">Pre-Dev</div></div>
+          <button class="sc-toggle-btn"><i class="bi bi-chevron-down"></i></button>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prog-list">
+            <div class="progress-wrap"><div class="progress-label"><span>Land Acquisition</span><span>100%</span></div><div class="progress-track"><div class="progress-fill" data-width="100"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Environmental &amp; Legal Approvals</span><span>60%</span></div><div class="progress-track"><div class="progress-fill" data-width="60"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Design &amp; Engineering</span><span>25%</span></div><div class="progress-track"><div class="progress-fill" data-width="25"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Construction (Not Started)</span><span>0%</span></div><div class="progress-track"><div class="progress-fill" data-width="0"></div></div></div>
+          </div>
+          <div class="sc-updates">
+            <h5>Pre-Development Updates</h5>
+            <div class="update-item"><div class="update-dot" style="background:#fbbf24"></div><div><div class="update-date">Jan 5, 2025</div><div class="update-text">Masterplan completed by Arup Engineers. Environmental Impact Assessment submitted to DoE.</div></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px"><a href="project-detail.html" class="btn btn-gold btn-sm"><i class="bi bi-eye"></i> Project Brief</a></div>
+        </div>
+      </div>
+
+      <div class="status-card" data-f="planning" data-anim="up" data-delay="300">
+        <div class="sc-header" onclick="toggleSC(this)">
+          <div class="sc-icon" style="background:linear-gradient(145deg,#1a0830,#2e1d50)">🏘️</div>
+          <div class="sc-info">
+            <h4>Doma Residences Sylhet</h4>
+            <div class="sc-meta"><span class="badge badge-planning">Planning</span><span><i class="bi bi-geo-alt-fill"></i>Sylhet</span><span><i class="bi bi-buildings"></i>Real Estate</span><span><i class="bi bi-calendar3"></i>2025–2029</span></div>
+          </div>
+          <div class="sc-overall"><div class="sc-pct" style="color:#818cf8">8%</div><div class="sc-pct-lbl">Planning</div></div>
+          <button class="sc-toggle-btn"><i class="bi bi-chevron-down"></i></button>
+        </div>
+        <div class="sc-body">
+          <div class="sc-prog-list">
+            <div class="progress-wrap"><div class="progress-label"><span>Masterplan &amp; Concept Design</span><span>85%</span></div><div class="progress-track"><div class="progress-fill" data-width="85"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Regulatory Approvals</span><span>20%</span></div><div class="progress-track"><div class="progress-fill" data-width="20"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Investment Round (Open)</span><span>35%</span></div><div class="progress-track"><div class="progress-fill" data-width="35"></div></div></div>
+          </div>
+          <div class="sc-updates">
+            <h5>Planning Updates</h5>
+            <div class="update-item"><div class="update-dot" style="background:#818cf8"></div><div><div class="update-date">Dec 15, 2024</div><div class="update-text">Concept masterplan approved by internal board. Investment round now open to registered investors.</div></div></div>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:10px"><a href="contact.html" class="btn btn-gold btn-sm"><i class="bi bi-telephone"></i> Express Interest</a><a href="project-detail.html" class="btn btn-outline btn-sm"><i class="bi bi-eye"></i> View Details</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+function toggleSC(header) {
+  const body = header.nextElementSibling;
+  const btn  = header.querySelector('.sc-toggle-btn i');
+  body.classList.toggle('open');
+  btn.className = body.classList.contains('open') ? 'bi bi-chevron-up' : 'bi bi-chevron-down';
+}
+// Filter tabs
+document.querySelectorAll('.ftab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+    this.classList.add('on');
+    const f = this.dataset.f;
+    document.querySelectorAll('.status-card').forEach(card => {
+      card.style.display = (f === 'all' || card.dataset.f === f) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>

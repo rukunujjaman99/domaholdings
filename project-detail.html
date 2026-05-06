@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Doma Skytower — Project Detail</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+<!-- Video Modal -->
+<div class="vmodal" id="vmodal" onclick="if(event.target===this)closeVid()">
+  <div class="vmodal-box">
+    <button class="vmodal-close" onclick="closeVid()"><i class="bi bi-x-lg"></i></button>
+    <div class="vmodal-ph">
+      <i class="bi bi-camera-video-fill"></i>
+      <div class="vid-title" id="vmodal-title">Project Video</div>
+      <p>Replace with:<br><code style="font-size:11px;opacity:.5;">&lt;iframe src="https://youtube.com/embed/ID" allowfullscreen&gt;&lt;/iframe&gt;</code></p>
+    </div>
+  </div>
+</div>
+
+<div id="navbar-placeholder"></div>
+<div class="page-hero" style="min-height:270px;">
+  <div class="page-hero-grid"></div>
+  <div class="container page-hero-content">
+    <div class="breadcrumb"><a href="index.html">Home</a><i class="bi bi-chevron-right"></i><a href="projects.html">Projects</a><i class="bi bi-chevron-right"></i>Doma Skytower</div>
+    <div class="page-hero-label">Project Detail</div>
+    <h1>Doma <span>Skytower</span></h1>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="detail-layout">
+
+      <!-- MAIN -->
+      <div>
+        <!-- Hero img -->
+        <div class="proj-hero" data-anim="scale">
+          🏗️
+          <div style="position:absolute;top:22px;left:22px;z-index:2;"><span class="badge badge-running">Running</span></div>
+          <div style="position:absolute;bottom:20px;left:22px;z-index:2;font-family:var(--f-accent);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Real Estate · Commercial Tower</div>
+        </div>
+
+        <!-- Overview -->
+        <div class="detail-blk" data-anim="up">
+          <div class="sec-h"><i class="bi bi-info-circle-fill"></i>Project Overview</div>
+          <p style="color:var(--grey);line-height:1.9;margin-bottom:14px;">Doma Skytower is a landmark 40-storey Grade-A commercial tower in Gulshan 2, Dhaka's premier business district — the largest private commercial real estate investment in Bangladesh's history, combining world-class office space, a vibrant retail podium, and a rooftop sky lounge.</p>
+          <p style="color:var(--grey);line-height:1.9;">Designed by Singapore-based Aedas Architects and engineered to LEED Gold certification standards, Skytower will redefine Dhaka's skyline upon completion in Q3 2026. It features smart-building systems, seismic-resistant structure, and 100% renewable energy-powered common areas.</p>
+        </div>
+
+        <!-- Progress -->
+        <div class="detail-blk" data-anim="up">
+          <div class="sec-h"><i class="bi bi-bar-chart-fill"></i>Construction Progress</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+            <div style="text-align:center;padding:14px;background:rgba(255,255,255,.03);border-radius:var(--r);border:1px solid var(--border-sub)"><div style="font-family:var(--f-display);font-size:26px;font-weight:800;color:var(--gold)">74%</div><div style="font-family:var(--f-accent);font-size:10px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Overall</div></div>
+            <div style="text-align:center;padding:14px;background:rgba(255,255,255,.03);border-radius:var(--r);border:1px solid var(--border-sub)"><div style="font-family:var(--f-display);font-size:26px;font-weight:800;color:#22c55e">30/40</div><div style="font-family:var(--f-accent);font-size:10px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Floors Done</div></div>
+            <div style="text-align:center;padding:14px;background:rgba(255,255,255,.03);border-radius:var(--r);border:1px solid var(--border-sub)"><div style="font-family:var(--f-display);font-size:26px;font-weight:800;color:#818cf8">Q3 2026</div><div style="font-family:var(--f-accent);font-size:10px;color:var(--grey);letter-spacing:1px;text-transform:uppercase;margin-top:3px">Completion</div></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:13px">
+            <div class="progress-wrap"><div class="progress-label"><span>Foundation &amp; Structure</span><span>100%</span></div><div class="progress-track"><div class="progress-fill" data-width="100"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Facade &amp; Glazing</span><span>85%</span></div><div class="progress-track"><div class="progress-fill" data-width="85"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>MEP Systems</span><span>70%</span></div><div class="progress-track"><div class="progress-fill" data-width="70"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Interior Fit-Out</span><span>45%</span></div><div class="progress-track"><div class="progress-fill" data-width="45"></div></div></div>
+            <div class="progress-wrap"><div class="progress-label"><span>Landscaping &amp; Podium</span><span>20%</span></div><div class="progress-track"><div class="progress-fill" data-width="20"></div></div></div>
+          </div>
+        </div>
+
+        <!-- PROJECT VIDEO SECTION -->
+        <div class="detail-blk">
+          <div class="sec-h" data-anim="up"><i class="bi bi-play-circle-fill"></i>Project Videos</div>
+          <div class="pvid-wrap" data-anim="scale">
+            <div class="pvid-header">
+              <div class="pvid-tag"><i class="bi bi-camera-video"></i> Construction Updates</div>
+              <div class="pvid-title">Skytower — Latest Video Updates</div>
+              <div class="pvid-sub">Watch construction time-lapses, investor walkthroughs, and milestone announcements for Doma Skytower.</div>
+            </div>
+            <div class="pvid-main" onclick="openVid('Skytower — Floor 30 Construction Update')">
+              <div class="pvid-thumb">🏗️</div>
+              <div class="pvid-main-ov"></div>
+              <div class="pvid-play-big"><i class="bi bi-play-fill"></i></div>
+              <div class="pvid-badge">Latest</div>
+              <div class="pvid-dur">2:15</div>
+            </div>
+            <div class="pvid-strip">
+              <div class="pvid-thumb-item active-t" style="background:linear-gradient(145deg,#0c2034,#1e3d58)" onclick="openVid('Floor 30 Construction Update')">
+                <span style="font-size:22px;position:relative;z-index:1">🏗️</span>
+                <div class="pt-ov"></div><div class="pt-play"><i class="bi bi-play-fill" style="font-size:9px"></i></div>
+                <div class="pt-dur">2:15</div><div class="pt-title">Floor 30 Update</div>
+              </div>
+              <div class="pvid-thumb-item" style="background:linear-gradient(145deg,#0c1620,#1e2840)" onclick="openVid('Foundation &amp; Piling Works')">
+                <span style="font-size:22px;position:relative;z-index:1">⚙️</span>
+                <div class="pt-ov"></div><div class="pt-play"><i class="bi bi-play-fill" style="font-size:9px"></i></div>
+                <div class="pt-dur">1:45</div><div class="pt-title">Foundation Works</div>
+              </div>
+              <div class="pvid-thumb-item" style="background:linear-gradient(145deg,#1a0830,#2e1d50)" onclick="openVid('Investor Walkthrough Q3 2024')">
+                <span style="font-size:22px;position:relative;z-index:1">🏢</span>
+                <div class="pt-ov"></div><div class="pt-play"><i class="bi bi-play-fill" style="font-size:9px"></i></div>
+                <div class="pt-dur">3:30</div><div class="pt-title">Investor Walkthrough</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery -->
+        <div class="detail-blk" data-anim="up">
+          <div class="sec-h"><i class="bi bi-images"></i>Site Gallery</div>
+          <div class="detail-gal">
+            <div class="dg-item" style="background:linear-gradient(145deg,#0c2034,#1e3d58)">🏗️<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#1a0e06,#3a2010)">🏢<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#0c1620,#1e3040)">🌆<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#1a0830,#2e1d50)">✨<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#061310,#1a3d29)">🌿<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#1a0c20,#2e1840)">🔧<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#0c1630,#1e3055)">📐<i class="bi bi-zoom-in"></i></div>
+            <div class="dg-item" style="background:linear-gradient(145deg,#14080a,#3a1520)">🎨<i class="bi bi-zoom-in"></i></div>
+          </div>
+        </div>
+
+        <!-- Milestones -->
+        <div class="detail-blk" data-anim="up">
+          <div class="sec-h"><i class="bi bi-flag-fill"></i>Project Milestones</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div class="ms-item done"><div class="ms-icon done"><i class="bi bi-check-lg"></i></div><div class="ms-body"><h5>Land Acquisition &amp; Approvals</h5><p>March 2022 · All permits and RAJUK approvals received</p></div></div>
+            <div class="ms-item done"><div class="ms-icon done"><i class="bi bi-check-lg"></i></div><div class="ms-body"><h5>Foundation &amp; Piling</h5><p>August 2022 · 240 bored piles, 35m depth completed</p></div></div>
+            <div class="ms-item done"><div class="ms-icon done"><i class="bi bi-check-lg"></i></div><div class="ms-body"><h5>Structural Frame — Floors 1–20</h5><p>June 2023 · Reinforced concrete superstructure complete</p></div></div>
+            <div class="ms-item active-ms"><div class="ms-icon active-ms"><i class="bi bi-arrow-repeat"></i></div><div class="ms-body"><h5>Facade &amp; MEP — Floors 21–40</h5><p>In Progress · Expected completion Q1 2026</p></div></div>
+            <div class="ms-item pending"><div class="ms-icon pending"><i class="bi bi-clock"></i></div><div class="ms-body"><h5>Interior Fit-Out &amp; Commissioning</h5><p>Planned · Q2 2026</p></div></div>
+            <div class="ms-item pending"><div class="ms-icon pending"><i class="bi bi-clock"></i></div><div class="ms-body"><h5>Handover &amp; Grand Opening</h5><p>Planned · Q3 2026</p></div></div>
+          </div>
+        </div>
+
+        <!-- Documents -->
+        <div class="detail-blk" data-anim="up">
+          <div class="sec-h"><i class="bi bi-folder-fill"></i>Documents</div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border-sub);border-radius:var(--r);transition:var(--ease);gap:12px" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border-sub)'">
+              <div style="display:flex;align-items:center;gap:11px"><div style="width:38px;height:38px;background:rgba(188,132,43,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px;"><i class="bi bi-file-earmark-pdf-fill"></i></div><div><div style="font-family:var(--f-accent);font-size:13px;font-weight:600">Investment Prospectus Q4 2025</div><div style="font-size:11px;color:var(--grey)">PDF · 4.2 MB</div></div></div>
+              <a href="#" class="btn btn-outline btn-sm"><i class="bi bi-download"></i> Download</a>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border-sub);border-radius:var(--r);transition:var(--ease);gap:12px" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border-sub)'">
+              <div style="display:flex;align-items:center;gap:11px"><div style="width:38px;height:38px;background:rgba(188,132,43,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px;"><i class="bi bi-file-earmark-pdf-fill"></i></div><div><div style="font-family:var(--f-accent);font-size:13px;font-weight:600">Architectural Drawings Package</div><div style="font-size:11px;color:var(--grey)">PDF · 18.7 MB</div></div></div>
+              <a href="#" class="btn btn-outline btn-sm"><i class="bi bi-download"></i> Download</a>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:rgba(255,255,255,.03);border:1px solid var(--border-sub);border-radius:var(--r);transition:var(--ease);gap:12px" onmouseover="this.style.borderColor='var(--gold)'" onmouseout="this.style.borderColor='var(--border-sub)'">
+              <div style="display:flex;align-items:center;gap:11px"><div style="width:38px;height:38px;background:rgba(188,132,43,.1);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:15px;"><i class="bi bi-file-earmark-spreadsheet-fill"></i></div><div><div style="font-family:var(--f-accent);font-size:13px;font-weight:600">Financial Model 2025</div><div style="font-size:11px;color:var(--grey)">XLSX · 890 KB</div></div></div>
+              <a href="#" class="btn btn-outline btn-sm"><i class="bi bi-download"></i> Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sticky-sb" data-anim="right">
+        <div class="sb-widget">
+          <h4><i class="bi bi-info-circle"></i>Project Details</h4>
+          <div class="irow"><span class="ik">Status</span><span class="iv"><span class="badge badge-running">Running</span></span></div>
+          <div class="irow"><span class="ik">Sector</span><span class="iv">Real Estate · Commercial</span></div>
+          <div class="irow"><span class="ik">Location</span><span class="iv">Gulshan 2, Dhaka</span></div>
+          <div class="irow"><span class="ik">Investment</span><span class="iv" style="color:var(--gold);font-weight:700">৳ 2,400,000,000</span></div>
+          <div class="irow"><span class="ik">Start</span><span class="iv">March 2022</span></div>
+          <div class="irow"><span class="ik">Completion</span><span class="iv">Q3 2026 (Est.)</span></div>
+          <div class="irow"><span class="ik">GFA</span><span class="iv">180,000 sqft</span></div>
+          <div class="irow"><span class="ik">Floors</span><span class="iv">40 Storeys</span></div>
+          <div class="irow"><span class="ik">Architect</span><span class="iv">Aedas, Singapore</span></div>
+          <div class="irow"><span class="ik">Certif.</span><span class="iv">LEED Gold</span></div>
+        </div>
+
+     
+
+
+        <div class="sb-widget">
+          <h4><i class="bi bi-grid"></i>Related Projects</h4>
+          <a class="rel-card" href="project-detail.html"><div class="rel-icon" style="background:linear-gradient(145deg,#1a0830,#2e1d50)">🏘️</div><div><div class="rel-title">Doma Residences Sylhet</div><div class="rel-cat">Real Estate · Planning</div></div></a>
+          <a class="rel-card" href="project-detail.html"><div class="rel-icon" style="background:linear-gradient(145deg,#1a0e06,#4a2f12)">⚡</div><div><div class="rel-title">SolarGrid 50MW</div><div class="rel-cat">Energy · Running</div></div></a>
+          <a class="rel-card" href="project-detail.html"><div class="rel-icon" style="background:linear-gradient(145deg,#14080a,#3a1520)">🏥</div><div><div class="rel-title">Doma Medical Centre</div><div class="rel-cat">Healthcare · Running</div></div></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+<script src="components.js"></script>
+<script>
+function openVid(t) { document.getElementById('vmodal-title').textContent = t||'Project Video'; document.getElementById('vmodal').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeVid() { document.getElementById('vmodal').classList.remove('open'); document.body.style.overflow=''; }
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVid()});
+document.querySelectorAll('.pvid-thumb-item').forEach(item=>{
+  item.addEventListener('click',function(){
+    document.querySelectorAll('.pvid-thumb-item').forEach(t=>t.classList.remove('active-t'));
+    this.classList.add('active-t');
+  });
+});
+</script>
+</body>
+</html>

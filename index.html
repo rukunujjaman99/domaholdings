@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>DOMA Holding Group — Building Tomorrow's Economy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+  </head>
+  <body>
+
+
+
+<!-- header start -->
+<div id="navbar-placeholder"></div>
+
+
+    <!-- ══ VIDEO MODAL ══ -->
+    <div class="vmodal" id="vmodal" onclick="if(event.target===this)closeVid()">
+      <div class="vmodal-box">
+        <button class="vmodal-close" onclick="closeVid()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="vmodal-ph">
+          <i class="bi bi-camera-video-fill"></i>
+          <p>Paste your YouTube or Vimeo embed code here to activate this video.</p>
+          <code>&lt;iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen&gt;&lt;/iframe&gt;</code>
+        </div>
+      </div>
+    </div>
+    <!-- ══ GALLERY LIGHTBOX ══ -->
+    <div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+      <div class="lb-box">
+        <button class="lb-close" onclick="closeLb()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <button class="lb-nav lb-prev" onclick="shiftLb(-1)">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <button class="lb-nav lb-next" onclick="shiftLb(1)">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <div class="lb-img" id="lb-img"></div>
+        <div class="lb-cap" id="lb-cap"></div>
+      </div>
+    </div>
+    <div id="navbar-placeholder"></div>
+    <!-- ══════════════════════════════════════════
+     HERO — CINEMATIC VIDEO SLIDER
+══════════════════════════════════════════ -->
+    <section class="hero">
+      <!-- 4 background video slides -->
+      <div class="hero-slides">
+        <div class="hslide hs0 active">
+          <div class="hslide-bg"></div>
+          <video class="hslide-video" autoplay muted loop playsinline>
+            <!-- <source src="video/hero-realestate.mp4" type="video/mp4"> -->
+          </video>
+          <div class="hslide-ov"></div>
+        </div>
+        <div class="hslide hs1">
+          <div class="hslide-bg"></div>
+          <video class="hslide-video" muted loop playsinline>
+            <!-- <source src="video/hero-energy.mp4" type="video/mp4"> -->
+          </video>
+          <div class="hslide-ov"></div>
+        </div>
+        <div class="hslide hs2">
+          <div class="hslide-bg"></div>
+          <video class="hslide-video" muted loop playsinline>
+            <!-- <source src="video/hero-logistics.mp4" type="video/mp4"> -->
+          </video>
+          <div class="hslide-ov"></div>
+        </div>
+        <div class="hslide hs3">
+          <div class="hslide-bg"></div>
+          <video class="hslide-video" muted loop playsinline>
+            <!-- <source src="video/hero-technology.mp4" type="video/mp4"> -->
+          </video>
+          <div class="hslide-ov"></div>
+        </div>
+      </div>
+      <!-- Decoration layers -->
+      <div class="hero-grid-ov"></div>
+      <div class="hero-scan"></div>
+      <div class="hero-orb orb-a"></div>
+      <div class="hero-orb orb-b"></div>
+      <div class="hero-orb orb-c"></div>
+      <canvas id="hero-canvas"></canvas>
+      <!-- Slide counter -->
+      <div class="slide-count">
+        <span class="sc-cur" id="slide-cur">01</span>
+        <span style="opacity:.3;">/</span>
+        <span style="font-size:18px;">04</span>
+      </div>
+      <!-- Main content grid -->
+      <div class="container">
+        <div class="hero-inner">
+          <!-- LEFT: Animated text content -->
+          <div>
+            <div class="hero-eyebrow">
+              <div class="live-dot"></div>Doma Holding Group &mdash; Est. 2008
+            </div>
+            <h1 class="hero-h1">
+              <span class="hl1" id="hl1">Investing in a</span>
+              <span class="hl2" id="hl2">
+                <em id="cycle-word" class="underline-in">Stronger</em>
+              </span>
+              <span class="hl3" id="hl3">Tomorrow</span>
+            </h1>
+            <p class="hero-sub" id="hero-sub">A diversified holding group with strategic ventures across real estate, clean energy, technology, and infrastructure — driving sustainable growth across South &amp; Southeast Asia.</p>
+            <div class="hero-btns">
+              <a href="projects.html" class="btn btn-gold btn-lg">
+                <i class="bi bi-grid-3x3-gap-fill"></i> Explore Projects </a>
+              <a href="about.html" class="btn btn-outline btn-lg">Our Story <i class="bi bi-arrow-right"></i>
+              </a>
+              <button class="play-btn-wrap" onclick="openVid()">
+                <div class="play-ring">
+                  <i class="bi bi-play-fill"></i>
+                </div> Watch Reel
+              </button>
+            </div>
+            <div class="hero-stat-bar">
+              <div class="hstat">
+                <span class="hstat-n counter-num" data-target="48" data-suffix="+">48+</span>
+                <span class="hstat-l">Projects</span>
+              </div>
+              <div class="hstat">
+                <span class="hstat-n">৳ 8.2B</span>
+                <span class="hstat-l">AUM</span>
+              </div>
+              <div class="hstat">
+                <span class="hstat-n counter-num" data-target="200" data-suffix="+">200+</span>
+                <span class="hstat-l">Investors</span>
+              </div>
+              <div class="hstat">
+                <span class="hstat-n">22%</span>
+                <span class="hstat-l">Avg IRR</span>
+              </div>
+            </div>
+          </div>
+          <!-- RIGHT: Project showcase slider -->
+          <div class="hero-showcase">
+            <div class="float-chip fc-tl">
+              <div class="fc-v">22% IRR</div>
+              <div class="fc-l">Avg Return</div>
+            </div>
+            <div class="float-chip fc-br">
+              <div class="fc-v">100%</div>
+              <div class="fc-l">Exit Success</div>
+            </div>
+            <div class="showcase-wrap">
+              <div class="sc-vp">
+                <div class="sc-track" id="sc-track">
+                  <div class="sc-slide sc-s1">🏗️ <div class="sc-cap">
+                      <div class="sc-tag">Real Estate · Gulshan, Dhaka</div>
+                      <div class="sc-name">Doma Skytower — 40 Floors</div>
+                      <div class="sc-pt">
+                        <div class="sc-pf" style="width:74%"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sc-slide sc-s2">⚡ <div class="sc-cap">
+                      <div class="sc-tag">Clean Energy · Rajshahi</div>
+                      <div class="sc-name">SolarGrid 50MW — 58% Done</div>
+                      <div class="sc-pt">
+                        <div class="sc-pf" style="width:58%"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sc-slide sc-s3">🌿 <div class="sc-cap">
+                      <div class="sc-tag">Logistics · Chittagong</div>
+                      <div class="sc-name">EcoHub — Green Logistics Park</div>
+                      <div class="sc-pt">
+                        <div class="sc-pf" style="width:15%"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sc-slide sc-s4">💻 <div class="sc-cap">
+                      <div class="sc-tag">Technology · Dhaka</div>
+                      <div class="sc-name">FinEdge Platform — Live</div>
+                      <div class="sc-pt">
+                        <div class="sc-pf" style="width:100%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sc-ctrl">
+                <div class="sc-dots" id="sc-dots">
+                  <span class="sc-dot on" onclick="scGo(0)"></span>
+                  <span class="sc-dot" onclick="scGo(1)"></span>
+                  <span class="sc-dot" onclick="scGo(2)"></span>
+                  <span class="sc-dot" onclick="scGo(3)"></span>
+                </div>
+                <div class="sc-arrs">
+                  <button class="sc-arr" onclick="scPrev()">
+                    <i class="bi bi-chevron-left"></i>
+                  </button>
+                  <button class="sc-arr" onclick="scNext()">
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Bottom navigation -->
+      <div class="hero-nav-bar">
+        <div class="slide-nav-pills" id="slide-pills">
+          <div class="slide-pill on" onclick="heroGoTo(0)"></div>
+          <div class="slide-pill" onclick="heroGoTo(1)"></div>
+          <div class="slide-pill" onclick="heroGoTo(2)"></div>
+          <div class="slide-pill" onclick="heroGoTo(3)"></div>
+        </div>
+        <div class="slide-progress-bar">
+          <div class="slide-progress-fill" id="spf"></div>
+        </div>
+      </div>
+      <!-- Scroll hint -->
+      <div class="hero-scroll-tip">
+        <span class="scroll-lbl">Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+    <!-- ══ STATS COUNTER ══ -->
+    <div class="counter-section">
+      <div class="container">
+        <div class="counter-grid">
+          <div class="counter-item" data-anim="up" data-delay="100">
+            <span class="counter-num" data-target="48" data-suffix="+">48+</span>
+            <div class="counter-label">Active Projects</div>
+          </div>
+          <div class="counter-item" data-anim="up" data-delay="200">
+            <span class="counter-num" data-target="8200" data-prefix="৳" data-suffix="M+">৳8200M+</span>
+            <div class="counter-label">Assets Under Management</div>
+          </div>
+          <div class="counter-item" data-anim="up" data-delay="300">
+            <span class="counter-num" data-target="200" data-suffix="+">200+</span>
+            <div class="counter-label">Investors &amp; Partners</div>
+          </div>
+          <div class="counter-item" data-anim="up" data-delay="400">
+            <span class="counter-num" data-target="17" data-suffix=" Yrs">17 Yrs</span>
+            <div class="counter-label">Industry Excellence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ══ ABOUT PREVIEW ══ -->
+    <section class="section">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-vis" data-anim="left">
+            <div class="about-cert">
+              <i class="bi bi-award-fill"></i>
+              <span>ISO 9001:2015 Certified</span>
+            </div>
+            <div class="about-img-wrap">🏛️</div>
+            <div class="about-float">
+              <div class="big">22%</div>
+              <div class="lbl">Avg Annual Return</div>
+            </div>
+          </div>
+          <div data-anim="right">
+            <div class="section-label">Who We Are</div>
+            <h2 class="section-title">A Legacy of <span>Strategic</span> Investment </h2>
+            <p class="section-sub">Since 2008, Doma Holding Group has been a cornerstone of economic development — building businesses that create value, generate opportunity, and stand the test of time.</p>
+            <div class="feats">
+              <div class="feat" data-anim="up-sm" data-delay="100">
+                <i class="bi bi-shield-check-fill"></i>
+                <div>
+                  <strong>Transparent Governance</strong>
+                  <span>Full audit compliance, investor reporting, and regulatory adherence across all ventures.</span>
+                </div>
+              </div>
+              <div class="feat" data-anim="up-sm" data-delay="200">
+                <i class="bi bi-graph-up-arrow"></i>
+                <div>
+                  <strong>Proven Track Record</strong>
+                  <span>17 years of consistent returns, zero defaults, and 100% project completion rate.</span>
+                </div>
+              </div>
+              <div class="feat" data-anim="up-sm" data-delay="300">
+                <i class="bi bi-globe2"></i>
+                <div>
+                  <strong>Regional Reach</strong>
+                  <span>Strategic presence across 12 countries in South and Southeast Asia.</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;" data-anim="up-sm" data-delay="400">
+              <a href="about.html" class="btn btn-gold">Learn More <i class="bi bi-arrow-right"></i>
+              </a>
+              <a href="contact.html" class="btn btn-outline">Talk to Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ══ SERVICES ══ -->
+    <section class="section" style="background:rgba(255,255,255,.01);border-top:1px solid var(--border-sub);">
+      <div class="container">
+        <div class="text-center mb-4" data-anim="up">
+          <div class="section-label" style="justify-content:center;">What We Do</div>
+          <h2 class="section-title">Our Core <span>Services</span>
+          </h2>
+          <p class="section-sub" style="margin:0 auto;">End-to-end investment expertise across every stage of the project lifecycle.</p>
+        </div>
+        <div class="grid-3">
+          <div class="service-card" data-anim="scale-up" data-delay="100">
+            <div class="service-icon">
+              <i class="bi bi-buildings-fill"></i>
+            </div>
+            <h3>Real Estate</h3>
+            <p>Commercial towers, mixed-use developments, and residential communities built to world-class standards.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card" data-anim="scale-up" data-delay="200">
+            <div class="service-icon">
+              <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+            <h3>Clean Energy</h3>
+            <p>Renewable infrastructure including solar farms, wind installations, and smart-grid technology investments.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card" data-anim="scale-up" data-delay="300">
+            <div class="service-icon">
+              <i class="bi bi-cpu-fill"></i>
+            </div>
+            <h3>Technology &amp; Fintech</h3>
+            <p>Strategic investments in high-growth startups, SaaS platforms, and financial technology innovation.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card" data-anim="scale-up" data-delay="150">
+            <div class="service-icon">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h3>Logistics</h3>
+            <p>Modern warehousing, cold chain, port facilities, and transport corridor development projects.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card" data-anim="scale-up" data-delay="250">
+            <div class="service-icon">
+              <i class="bi bi-bar-chart-line-fill"></i>
+            </div>
+            <h3>Private Equity</h3>
+            <p>Structured investment vehicles, co-investment opportunities, and portfolio management for HNI clients.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+          <div class="service-card" data-anim="scale-up" data-delay="350">
+            <div class="service-icon">
+              <i class="bi bi-hospital-fill"></i>
+            </div>
+            <h3>Healthcare &amp; Education</h3>
+            <p>Impact investments in hospital networks, diagnostic centres, and premium educational institutions.</p>
+            <a href="services.html" class="service-link">Explore <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ══ FEATURED PROJECTS ══ -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:36px;flex-wrap:wrap;gap:14px;" data-anim="up">
+          <div>
+            <div class="section-label">Our Portfolio</div>
+            <h2 class="section-title">Featured <span>Projects</span>
+            </h2>
+          </div>
+          <a href="projects.html" class="btn btn-outline">View All <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="fp-grid">
+          <div class="fp-card" data-anim="left">
+            <div class="fp-img" style="background:linear-gradient(145deg,#0c2034,#1e3d58,#304A61);">
+              <div class="fp-img-inner">🏗️</div>
+              <div class="fp-ov"></div>
+              <div style="position:absolute;top:14px;left:14px;z-index:2;">
+                <span class="badge badge-running">Running</span>
+              </div>
+              <div style="position:absolute;bottom:0;left:0;right:0;z-index:2;background:linear-gradient(transparent,rgba(4,10,16,.95));padding:22px 20px 14px;">
+                <div class="fp-cat">Real Estate · Commercial</div>
+                <div class="fp-title">Doma Skytower</div>
+              </div>
+            </div>
+            <div class="fp-body">
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Construction</span>
+                  <span>74%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="74"></div>
+                </div>
+              </div>
+              <div class="fp-foot">
+                <div>
+                  <div class="fp-v">৳ 2.4B <small>Investment</small>
+                  </div>
+                </div>
+                <div>
+                  <span style="font-size:13px;font-weight:600;">Gulshan, Dhaka</span>
+                  <small style="display:block;font-size:9px;color:var(--grey);font-family:var(--f-accent);letter-spacing:1px;text-transform:uppercase;">Location</small>
+                </div>
+                <a href="project-detail.html" class="btn btn-outline btn-sm">Details</a>
+              </div>
+            </div>
+          </div>
+          <div class="fp-card" data-anim="up" data-delay="150">
+            <div class="fp-img" style="background:linear-gradient(145deg,#1a0e06,#4a2f12);min-height:180px;">
+              <div class="fp-img-inner">⚡</div>
+              <div class="fp-ov"></div>
+              <div style="position:absolute;top:14px;left:14px;z-index:2;">
+                <span class="badge badge-running">Running</span>
+              </div>
+            </div>
+            <div class="fp-body">
+              <div class="fp-cat">Clean Energy</div>
+              <div class="fp-title">SolarGrid 50MW</div>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Progress</span>
+                  <span>58%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="58"></div>
+                </div>
+              </div>
+              <div class="fp-foot">
+                <div>
+                  <div class="fp-v">৳ 890M <small>Investment</small>
+                  </div>
+                </div>
+                <a href="project-detail.html" class="btn btn-outline btn-sm">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="fp-card" data-anim="right">
+            <div class="fp-img" style="background:linear-gradient(145deg,#061310,#1a3d29);min-height:180px;">
+              <div class="fp-img-inner">🌿</div>
+              <div class="fp-ov"></div>
+              <div style="position:absolute;top:14px;left:14px;z-index:2;">
+                <span class="badge badge-upcoming">Upcoming</span>
+              </div>
+            </div>
+            <div class="fp-body">
+              <div class="fp-cat">Logistics</div>
+              <div class="fp-title">EcoHub Chittagong</div>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Progress</span>
+                  <span>15%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="15"></div>
+                </div>
+              </div>
+              <div class="fp-foot">
+                <div>
+                  <div class="fp-v">৳ 650M <small>Investment</small>
+                  </div>
+                </div>
+                <a href="project-detail.html" class="btn btn-outline btn-sm">View</a>
+              </div>
+            </div>
+          </div>
+          <div class="fp-card" data-anim="up" data-delay="200">
+            <div class="fp-img" style="background:linear-gradient(145deg,#0c0c1e,#282868);min-height:180px;">
+              <div class="fp-img-inner">💻</div>
+              <div class="fp-ov"></div>
+              <div style="position:absolute;top:14px;left:14px;z-index:2;">
+                <span class="badge badge-completed">Completed</span>
+              </div>
+            </div>
+            <div class="fp-body">
+              <div class="fp-cat">Technology</div>
+              <div class="fp-title">FinEdge Platform</div>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>Progress</span>
+                  <span>100%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" data-width="100"></div>
+                </div>
+              </div>
+              <div class="fp-foot">
+                <div>
+                  <div class="fp-v">৳ 320M <small>Investment</small>
+                  </div>
+                </div>
+                <a href="project-detail.html" class="btn btn-outline btn-sm">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ══ GALLERY ══ -->
+    <section class="gal-section" id="gallery">
+      <div class="container">
+        <div class="text-center" data-anim="up">
+          <div class="section-label" style="justify-content:center;">Visual Portfolio</div>
+          <h2 class="section-title">Project <span>Gallery</span>
+          </h2>
+          <p class="section-sub" style="margin:0 auto;">A visual journey through our landmark developments, energy installations, and technology ventures across Asia.</p>
+        </div>
+        <div class="gal-grid">
+          <div class="gal-item" data-anim="scale" data-delay="100" style="background:linear-gradient(145deg,#0c2034,#1e3d58);" onclick="openLb(0)">
+            <div class="gal-emoji">🏗️</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Real Estate</div>
+                <div class="gal-name">Doma Skytower Construction</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="150" style="background:linear-gradient(145deg,#1a0e06,#4a2f12);" onclick="openLb(1)">
+            <div class="gal-emoji">⚡</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Clean Energy</div>
+                <div class="gal-name">SolarGrid Panel Field</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="200" style="background:linear-gradient(145deg,#061310,#1a3d29);" onclick="openLb(2)">
+            <div class="gal-emoji">🌿</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Logistics</div>
+                <div class="gal-name">EcoHub Site Works</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="250" style="background:linear-gradient(145deg,#1a0830,#2e1d50);" onclick="openLb(3)">
+            <div class="gal-emoji">🏙️</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Real Estate</div>
+                <div class="gal-name">Doma Residences Sylhet</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="300" style="background:linear-gradient(145deg,#0c1620,#1e3040);" onclick="openLb(4)">
+            <div class="gal-emoji">🌊</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Energy</div>
+                <div class="gal-name">CoastalWind — Cox's Bazar</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="350" style="background:linear-gradient(145deg,#0d1505,#1a2e0a);" onclick="openLb(5)">
+            <div class="gal-emoji">🏭</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Infrastructure</div>
+                <div class="gal-name">Chittagong Industrial Zone</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="400" style="background:linear-gradient(145deg,#0c0c1e,#1a1a40);" onclick="openLb(6)">
+            <div class="gal-emoji">💻</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Technology</div>
+                <div class="gal-name">FinEdge Headquarters</div>
+              </div>
+            </div>
+          </div>
+          <div class="gal-item" data-anim="scale" data-delay="450" style="background:linear-gradient(145deg,#14080a,#3a1520);" onclick="openLb(7)">
+            <div class="gal-emoji">🏥</div>
+            <div class="gal-zoom">
+              <i class="bi bi-zoom-in"></i>
+            </div>
+            <div class="gal-ov">
+              <div>
+                <div class="gal-tag">Healthcare</div>
+                <div class="gal-name">Doma Medical Centre</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center" style="margin-top:28px;" data-anim="up" data-delay="200">
+          <a href="projects.html" class="btn btn-outline">
+            <i class="bi bi-images"></i> View All Projects </a>
+        </div>
+      </div>
+    </section>
+    <!-- ══ VIDEOS ══ -->
+    <section class="vid-section" id="videos">
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="text-center" data-anim="up">
+          <div class="section-label" style="justify-content:center;">Watch &amp; Learn</div>
+          <h2 class="section-title">Our <span>Videos</span>
+          </h2>
+          <p class="section-sub" style="margin:0 auto;">Behind-the-scenes updates, investor briefings, and company milestones from the Doma team.</p>
+        </div>
+        <div class="vid-grid">
+          <div class="vid-featured" data-anim="up" onclick="openVid()">
+            <div class="vf-thumb">
+              <div class="vf-bg" style="background:linear-gradient(145deg,#0c1828,#1e3d58,#304A61);"></div>
+              <div class="vf-icon">🏙️</div>
+              <div class="vf-ov"></div>
+              <div class="vf-play">
+                <i class="bi bi-play-fill"></i>
+              </div>
+              <div class="vf-badge">Featured</div>
+              <div class="vf-dur">3:42</div>
+            </div>
+            <div class="vf-body">
+              <div class="vtag">Company Reel 2025</div>
+              <h3>Doma Holding — Building Tomorrow's Economy</h3>
+              <p>A comprehensive look at our portfolio, people, and vision for South Asia's most ambitious holding group. From a single project to a ৳8.2B empire in 17 years.</p>
+              <div class="vf-meta">
+                <span>
+                  <i class="bi bi-eye"></i>12,400 views </span>
+                <span>
+                  <i class="bi bi-calendar3"></i>Jan 2025 </span>
+                <span>
+                  <i class="bi bi-clock"></i>3 min 42 sec </span>
+              </div>
+              <button class="btn btn-gold" onclick="openVid();event.stopPropagation()">
+                <i class="bi bi-play-circle-fill"></i> Watch Now </button>
+            </div>
+          </div>
+          <div class="vid-card" data-anim="up" data-delay="150" onclick="openVid()">
+            <div class="vc-thumb">
+              <div class="vc-bg" style="background:linear-gradient(145deg,#0c2034,#304A61);"></div>
+              <div class="vc-icon">🏗️</div>
+              <div class="vc-ov"></div>
+              <div class="vc-play">
+                <i class="bi bi-play-fill"></i>
+              </div>
+              <div class="vc-dur">2:15</div>
+            </div>
+            <div class="vc-body">
+              <div class="vtag">Real Estate</div>
+              <h4>Skytower — Floor 30 Update</h4>
+              <p>30 floors complete, facade installation underway. Q3 2026 on track.</p>
+              <div class="vc-meta">
+                <span>
+                  <i class="bi bi-eye"></i>5,200 </span>
+                <span>
+                  <i class="bi bi-calendar3"></i>Jan 2025 </span>
+              </div>
+            </div>
+          </div>
+          <div class="vid-card" data-anim="up" data-delay="250" onclick="openVid()">
+            <div class="vc-thumb">
+              <div class="vc-bg" style="background:linear-gradient(145deg,#1a0e06,#5a3010);"></div>
+              <div class="vc-icon">☀️</div>
+              <div class="vc-ov"></div>
+              <div class="vc-play">
+                <i class="bi bi-play-fill"></i>
+              </div>
+              <div class="vc-dur">1:58</div>
+            </div>
+            <div class="vc-body">
+              <div class="vtag">Clean Energy</div>
+              <h4>SolarGrid 50MW — Powering Bangladesh</h4>
+              <p>Aerial footage of our Rajshahi solar farm. 36,000 panels installed and generating clean energy.</p>
+              <div class="vc-meta">
+                <span>
+                  <i class="bi bi-eye"></i>8,700 </span>
+                <span>
+                  <i class="bi bi-calendar3"></i>Dec 2024 </span>
+              </div>
+            </div>
+          </div>
+          <div class="vid-card" data-anim="up" data-delay="200" onclick="openVid()">
+            <div class="vc-thumb">
+              <div class="vc-bg" style="background:linear-gradient(145deg,#0c0c1e,#2a2a60);"></div>
+              <div class="vc-icon">📊</div>
+              <div class="vc-ov"></div>
+              <div class="vc-play">
+                <i class="bi bi-play-fill"></i>
+              </div>
+              <div class="vc-dur">4:30</div>
+            </div>
+            <div class="vc-body">
+              <div class="vtag">Investor Briefing</div>
+              <h4>Q4 2024 Portfolio Performance Review</h4>
+              <p>CEO Sarah Rahman presents milestones and the 2025 investment pipeline for our investors.</p>
+              <div class="vc-meta">
+                <span>
+                  <i class="bi bi-eye"></i>3,100 </span>
+                <span>
+                  <i class="bi bi-calendar3"></i>Nov 2024 </span>
+              </div>
+            </div>
+          </div>
+          <div class="vid-card" data-anim="up" data-delay="300" onclick="openVid()">
+            <div class="vc-thumb">
+              <div class="vc-bg" style="background:linear-gradient(145deg,#061310,#1a3d29);"></div>
+              <div class="vc-icon">🌿</div>
+              <div class="vc-ov"></div>
+              <div class="vc-play">
+                <i class="bi bi-play-fill"></i>
+              </div>
+              <div class="vc-dur">2:45</div>
+            </div>
+            <div class="vc-body">
+              <div class="vtag">Logistics</div>
+              <h4>EcoHub — Groundbreaking Ceremony</h4>
+              <p>Historic groundbreaking of Bangladesh's first fully green logistics hub near Chittagong port.</p>
+              <div class="vc-meta">
+                <span>
+                  <i class="bi bi-eye"></i>2,800 </span>
+                <span>
+                  <i class="bi bi-calendar3"></i>Oct 2024 </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ══ TESTIMONIALS ══ -->
+    <section class="section" style="background:rgba(255,255,255,.01);border-top:1px solid var(--border-sub);">
+      <div class="container">
+        <div class="text-center mb-4" data-anim="up">
+          <div class="section-label" style="justify-content:center;">Investor Trust</div>
+          <h2 class="section-title">What Our <span>Partners</span> Say </h2>
+        </div>
+        <div class="grid-3">
+          <div class="testimonial-card" data-anim="up" data-delay="100">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"Doma's transparency and professionalism set them apart. The real-time project tracking gives me complete peace of mind as an investor."</p>
+            <div class="t-author">
+              <div class="t-avatar">AH</div>
+              <div>
+                <div class="t-name">Ahmed Hassan</div>
+                <div class="t-role">Institutional Investor, Dubai</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-anim="up" data-delay="200">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"Three years in, and we've exceeded projected ROI on every single project. The team's market intelligence and execution is truly exceptional."</p>
+            <div class="t-author">
+              <div class="t-avatar">SR</div>
+              <div>
+                <div class="t-name">Siti Rahman</div>
+                <div class="t-role">Family Office, Singapore</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-anim="up" data-delay="300">
+            <div class="t-stars">★★★★★</div>
+            <p class="t-text">"The clean energy portfolio delivered exceptional ESG metrics alongside strong financial performance. Exactly what our fund mandates."</p>
+            <div class="t-author">
+              <div class="t-avatar">MK</div>
+              <div>
+                <div class="t-name">Michael Koh</div>
+                <div class="t-role">Fund Manager, Hong Kong</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ══ PARTNERS ══ -->
+    <div class="partners-strip">
+      <div class="partners-track">
+        <span class="partner-logo">Standard Chartered</span>
+        <span class="partner-logo">HSBC Asia</span>
+        <span class="partner-logo">IFC World Bank</span>
+        <span class="partner-logo">ADB Ventures</span>
+        <span class="partner-logo">Temasek Holdings</span>
+        <span class="partner-logo">BIDA Bangladesh</span>
+        <span class="partner-logo">Siemens Energy</span>
+        <span class="partner-logo">McKinsey &amp; Co</span>
+        <span class="partner-logo">Standard Chartered</span>
+        <span class="partner-logo">HSBC Asia</span>
+        <span class="partner-logo">IFC World Bank</span>
+        <span class="partner-logo">ADB Ventures</span>
+        <span class="partner-logo">Temasek Holdings</span>
+        <span class="partner-logo">BIDA Bangladesh</span>
+        <span class="partner-logo">Siemens Energy</span>
+        <span class="partner-logo">McKinsey &amp; Co</span>
+      </div>
+    </div>
+    <!-- ══ CTA ══ -->
+    <div class="cta-section">
+      <div class="container">
+        <div class="cta-content" data-anim="scale">
+          <div class="section-label" style="justify-content:center;">Ready to Grow?</div>
+          <h2>Start Your <span style="color:var(--gold)">Investment</span> Journey </h2>
+          <p>Join 200+ investors who trust Doma Holding Group to grow and protect their capital across diversified, high-impact ventures.</p>
+          <div class="cta-btns">
+            <a href="contact.html" class="btn btn-gold btn-lg">
+              <i class="bi bi-send-fill"></i> Get In Touch </a>
+            <a href="projects.html" class="btn btn-outline btn-lg">
+              <i class="bi bi-folder2-open"></i> Browse Projects </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="footer-placeholder"></div>
+    <script src="components.js"></script>
+    <script src="assets/js/hero.js"></script>
+  </body>
+</html>

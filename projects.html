@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Projects — DOMA Holding Group</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+
+</head>
+<body>
+  <div id="navbar-placeholder"></div>
+  <div class="page-hero">
+    <div class="page-hero-grid"></div>
+    <div class="container page-hero-content">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="bi bi-chevron-right"></i>Projects
+      </div>
+      <div class="page-hero-label">Our Portfolio</div>
+      <h1>All <span>Projects</span>
+      </h1>
+      <p>48 active, completed and upcoming ventures across 7 sectors and 12 countries.</p>
+    </div>
+  </div>
+  <section class="section">
+    <div class="container">
+      <!-- Filter Panel -->
+      <div class="filter-panel" data-anim="up">
+        <div class="fp-top">
+          <div class="fp-search">
+            <i class="bi bi-search"></i>
+            <input type="text" id="srch" placeholder="Search by name, sector, location…" autocomplete="off">
+          </div>
+          <div class="fp-count">
+            <strong id="rc">8</strong> projects found
+          </div>
+          <div class="view-toggle">
+            <button class="vtbtn on" id="btn-gv" title="Grid">
+              <i class="bi bi-grid-3x3-gap"></i>
+            </button>
+            <button class="vtbtn" id="btn-lv" title="List">
+              <i class="bi bi-list-ul"></i>
+            </button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="frow-lbl">
+            <i class="bi bi-tag"></i> Category </span>
+          <div class="chips" id="cg-cat">
+            <button class="chip on" data-cat="all">
+              <i class="bi bi-grid"></i> All </button>
+            <button class="chip" data-cat="realestate">
+              <i class="bi bi-buildings"></i> Real Estate </button>
+            <button class="chip" data-cat="energy">
+              <i class="bi bi-lightning-charge"></i> Energy </button>
+            <button class="chip" data-cat="tech">
+              <i class="bi bi-cpu"></i> Technology </button>
+            <button class="chip" data-cat="logistics">
+              <i class="bi bi-truck"></i> Logistics </button>
+            <button class="chip" data-cat="healthcare">
+              <i class="bi bi-hospital"></i> Healthcare </button>
+            <button class="chip" data-cat="finance">
+              <i class="bi bi-bar-chart-line"></i> Finance </button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="frow-lbl">
+            <i class="bi bi-activity"></i> Status </span>
+          <div class="chips" id="cg-status">
+            <button class="chip on" data-status="all">All Status</button>
+            <button class="chip" data-status="running">
+              <span class="cdot" style="background:#22c55e"></span>Running </button>
+            <button class="chip" data-status="completed">
+              <span class="cdot" style="background:var(--gold)"></span>Completed </button>
+            <button class="chip" data-status="planning">
+              <span class="cdot" style="background:#818cf8"></span>Planning </button>
+            <button class="chip" data-status="upcoming">
+              <span class="cdot" style="background:#fbbf24"></span>Upcoming </button>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="frow-lbl">
+            <i class="bi bi-geo-alt"></i> Location </span>
+          <div class="chips" id="cg-loc">
+            <button class="chip on" data-loc="all">
+              <i class="bi bi-globe2"></i> All </button>
+            <button class="chip" data-loc="dhaka">Dhaka</button>
+            <button class="chip" data-loc="chittagong">Chittagong</button>
+            <button class="chip" data-loc="rajshahi">Rajshahi</button>
+            <button class="chip" data-loc="sylhet">Sylhet</button>
+            <button class="chip" data-loc="coxsbazar">Cox's Bazar</button>
+            <button class="chip" data-loc="international">International</button>
+          </div>
+        </div>
+        <div class="active-row" id="active-row">
+          <span class="active-row-lbl">Active:</span>
+          <div id="active-tags"></div>
+          <button class="clr-all" onclick="resetAll()">Clear all</button>
+        </div>
+      </div>
+      <!-- Grid View -->
+      <div class="proj-grid" id="gv">
+        <div class="pcard" data-anim="up" data-delay="100" data-cat="realestate" data-status="running" data-loc="dhaka" data-s="doma skytower gulshan commercial tower dhaka real estate">
+          <div class="pc-img" style="background:linear-gradient(145deg,#0c2034,#1e3d58)">
+            <div class="pc-emoji">🏗️</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-running">Running</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Gulshan, Dhaka
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Real Estate · Commercial</div>
+            <div class="pc-title">Doma Skytower</div>
+            <p class="pc-desc">40-storey Grade-A commercial tower in Gulshan 2 with premium offices, retail podium, and sky lounge.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>74%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="74"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 2.4B <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="200" data-cat="energy" data-status="running" data-loc="rajshahi" data-s="solargrid solar energy 50mw rajshahi pv farm clean">
+          <div class="pc-img" style="background:linear-gradient(145deg,#1a0e06,#4a2f12)">
+            <div class="pc-emoji">⚡</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-running">Running</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Rajshahi
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Clean Energy · Solar PV</div>
+            <div class="pc-title">SolarGrid 50MW</div>
+            <p class="pc-desc">Utility-scale solar PV farm supplying clean electricity to 80,000 homes across Northern Bangladesh.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>58%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="58"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 890M <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="300" data-cat="logistics" data-status="upcoming" data-loc="chittagong" data-s="ecohub green logistics chittagong port warehouse cold chain">
+          <div class="pc-img" style="background:linear-gradient(145deg,#061310,#1a3d29)">
+            <div class="pc-emoji">🌿</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-upcoming">Upcoming</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Chittagong
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Logistics · Infrastructure</div>
+            <div class="pc-title">EcoHub Chittagong</div>
+            <p class="pc-desc">Green logistics park with automated warehousing, cold chain, and last-mile delivery near the port.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>15%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="15"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 650M <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="150" data-cat="tech" data-status="completed" data-loc="dhaka" data-s="finedge fintech platform b2b sme dhaka technology software">
+          <div class="pc-img" style="background:linear-gradient(145deg,#0c0c1e,#282868)">
+            <div class="pc-emoji">💻</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-completed">Completed</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Dhaka
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Technology · Fintech</div>
+            <div class="pc-title">FinEdge Platform</div>
+            <p class="pc-desc">B2B fintech platform serving 500+ SMEs with digital lending, payments, and treasury management tools.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 320M <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="250" data-cat="realestate" data-status="planning" data-loc="sylhet" data-s="doma residences sylhet villa luxury residential gated community">
+          <div class="pc-img" style="background:linear-gradient(145deg,#1a0830,#2e1d50)">
+            <div class="pc-emoji">🏘️</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-planning">Planning</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Sylhet
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Real Estate · Residential</div>
+            <div class="pc-title">Doma Residences Sylhet</div>
+            <p class="pc-desc">Luxury gated community with 240 villas, clubhouse, school, and commercial strip in Sylhet's suburbs.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>8%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="8"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 1.1B <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="350" data-cat="energy" data-status="completed" data-loc="coxsbazar" data-s="coastalwind wind energy coxs bazar offshore turbine">
+          <div class="pc-img" style="background:linear-gradient(145deg,#0c1620,#1e3040)">
+            <div class="pc-emoji">💨</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-completed">Completed</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Cox's Bazar
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Clean Energy · Wind</div>
+            <div class="pc-title">CoastalWind 20MW</div>
+            <p class="pc-desc">Bangladesh's first utility-scale wind energy project. Fully operational, supplying the Southern Grid.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 480M <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="200" data-cat="healthcare" data-status="running" data-loc="dhaka" data-s="doma medical centre hospital healthcare diagnostic dhaka bashundhara">
+          <div class="pc-img" style="background:linear-gradient(145deg,#14080a,#3a1520)">
+            <div class="pc-emoji">🏥</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-running">Running</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Dhaka
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Healthcare · Hospital</div>
+            <div class="pc-title">Doma Medical Centre</div>
+            <p class="pc-desc">350-bed multi-specialty hospital in Bashundhara with advanced diagnostic and surgical facilities.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>45%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="45"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">৳ 560M <small>Investment</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="pcard" data-anim="up" data-delay="300" data-cat="finance" data-status="running" data-loc="international" data-s="doma capital fund private equity venture singapore regional">
+          <div class="pc-img" style="background:linear-gradient(145deg,#060e16,#1e3d58)">
+            <div class="pc-emoji">📊</div>
+            <div class="pc-ov"></div>
+            <div class="pc-badge">
+              <span class="badge badge-running">Running</span>
+            </div>
+            <div class="pc-loc">
+              <i class="bi bi-geo-alt-fill"></i>Singapore / Regional
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="pc-cat">Finance · Private Equity</div>
+            <div class="pc-title">Doma Capital Fund II</div>
+            <p class="pc-desc">$200M closed-end PE fund focused on South Asian growth companies across 5 high-growth sectors.</p>
+            <div class="progress-wrap">
+              <div class="progress-label">
+                <span>Deployed</span>
+                <span>68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="68"></div>
+              </div>
+            </div>
+            <div class="pc-foot">
+              <div>
+                <div class="pc-invest">$200M <small>Fund Size</small>
+                </div>
+              </div>
+              <a href="project-detail.html" class="btn btn-outline btn-sm">Details <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- List View -->
+      <div class="proj-list" id="lv">
+        <div class="lcard" data-cat="realestate" data-status="running" data-loc="dhaka" data-s="doma skytower gulshan dhaka real estate">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#0c2034,#1e3d58)">🏗️</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Real Estate</span>
+              <span class="badge badge-running">Running</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Dhaka </span>
+            </div>
+            <div class="lc-title">Doma Skytower</div>
+            <div class="lc-desc">40-storey Grade-A commercial tower in Gulshan 2, Dhaka.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2022–Q3 2026 </span>
+              <span>
+                <i class="bi bi-graph-up"></i>22% IRR </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>74%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="74"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 2.4B</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="energy" data-status="running" data-loc="rajshahi" data-s="solargrid solar rajshahi energy">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#1a0e06,#4a2f12)">⚡</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Clean Energy</span>
+              <span class="badge badge-running">Running</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Rajshahi </span>
+            </div>
+            <div class="lc-title">SolarGrid 50MW</div>
+            <div class="lc-desc">Utility-scale solar PV farm, 80,000 homes served.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2023–2025 </span>
+              <span>
+                <i class="bi bi-graph-up"></i>19% IRR </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>58%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="58"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 890M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="logistics" data-status="upcoming" data-loc="chittagong" data-s="ecohub logistics chittagong">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#061310,#1a3d29)">🌿</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Logistics</span>
+              <span class="badge badge-upcoming">Upcoming</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Chittagong </span>
+            </div>
+            <div class="lc-title">EcoHub Chittagong</div>
+            <div class="lc-desc">Green logistics park near Chittagong port.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2025–2028 </span>
+              <span>
+                <i class="bi bi-graph-up"></i>21% IRR </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>15%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="15"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 650M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="tech" data-status="completed" data-loc="dhaka" data-s="finedge fintech dhaka tech platform">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#0c0c1e,#282868)">💻</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Technology</span>
+              <span class="badge badge-completed">Completed</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Dhaka </span>
+            </div>
+            <div class="lc-title">FinEdge Platform</div>
+            <div class="lc-desc">B2B fintech platform, 500+ SME clients, 3.1x ROI.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2021–2023 </span>
+              <span>
+                <i class="bi bi-trophy"></i>3.1x ROI </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 320M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="realestate" data-status="planning" data-loc="sylhet" data-s="doma residences sylhet villa residential">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#1a0830,#2e1d50)">🏘️</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Real Estate</span>
+              <span class="badge badge-planning">Planning</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Sylhet </span>
+            </div>
+            <div class="lc-title">Doma Residences Sylhet</div>
+            <div class="lc-desc">240-villa luxury gated community, Sylhet.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2025–2029 </span>
+              <span>
+                <i class="bi bi-house"></i>240 Villas </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>8%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="8"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 1.1B</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="energy" data-status="completed" data-loc="coxsbazar" data-s="coastalwind wind coxs bazar energy">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#0c1620,#1e3040)">💨</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Clean Energy</span>
+              <span class="badge badge-completed">Completed</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Cox's Bazar </span>
+            </div>
+            <div class="lc-title">CoastalWind 20MW</div>
+            <div class="lc-desc">Bangladesh's first utility-scale wind project, fully operational.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2019–2022 </span>
+              <span>
+                <i class="bi bi-trophy"></i>24% IRR </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>100%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="100"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 480M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="healthcare" data-status="running" data-loc="dhaka" data-s="doma medical centre hospital dhaka healthcare">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#14080a,#3a1520)">🏥</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Healthcare</span>
+              <span class="badge badge-running">Running</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Dhaka </span>
+            </div>
+            <div class="lc-title">Doma Medical Centre</div>
+            <div class="lc-desc">350-bed multi-specialty hospital in Bashundhara.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2023–2026 </span>
+              <span>
+                <i class="bi bi-hospital"></i>350 Beds </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Progress</span>
+                <span>45%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="45"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Investment</span>
+            <div class="lc-invest">৳ 560M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+        <div class="lcard" data-cat="finance" data-status="running" data-loc="international" data-s="doma capital fund private equity singapore">
+          <div class="lc-icon" style="background:linear-gradient(145deg,#060e16,#1e3d58)">📊</div>
+          <div>
+            <div class="lc-top">
+              <span class="lc-cat">Finance</span>
+              <span class="badge badge-running">Running</span>
+              <span class="lc-loc">
+                <i class="bi bi-geo-alt-fill"></i>Singapore/Regional </span>
+            </div>
+            <div class="lc-title">Doma Capital Fund II</div>
+            <div class="lc-desc">$200M PE fund, South Asian growth companies.</div>
+            <div class="lc-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>2023–2028 </span>
+              <span>
+                <i class="bi bi-graph-up"></i>22% Target IRR </span>
+            </div>
+            <div class="progress-wrap" style="max-width:300px;margin-top:9px">
+              <div class="progress-label">
+                <span>Deployed</span>
+                <span>68%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="68"></div>
+              </div>
+            </div>
+          </div>
+          <div class="lc-right">
+            <span class="lc-ilbl">Fund Size</span>
+            <div class="lc-invest">$200M</div>
+            <a href="project-detail.html" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+      <!-- Empty -->
+      <div class="no-results" id="nr">
+        <i class="bi bi-search"></i>
+        <h4>No Projects Found</h4>
+        <p>Try adjusting your filters or search term.</p>
+        <button class="btn btn-outline" onclick="resetAll()">Clear Filters</button>
+      </div>
+      <div class="text-center mt-4" data-anim="up" id="lm-wrap">
+        <p style="font-size:13px;color:var(--grey);margin-bottom:13px;">Showing <span id="rc2">8</span> of 48 projects </p>
+        <button class="btn btn-outline">
+          <i class="bi bi-arrow-down"></i> Load More Projects </button>
+      </div>
+    </div>
+  </section>
+  <div id="footer-placeholder"></div>
+  <script src="components.js"></script>
+  <script>
+    let F = {
+      cat: 'all',
+      status: 'all',
+      loc: 'all',
+      q: ''
+    };
+    const gv = document.getElementById('gv'),
+      lv = document.getElementById('lv');
+
+    function allCards() {
+      return [...document.querySelectorAll('.pcard'), ...document.querySelectorAll('.lcard')];
+    }
+
+    function applyFilters() {
+      let n = 0;
+      allCards().forEach(c => {
+        const ok = (F.cat === 'all' || c.dataset.cat === F.cat) && (F.status === 'all' || c.dataset.status === F.status) && (F.loc === 'all' || c.dataset.loc === F.loc) && (!F.q || (c.dataset.s || '').includes(F.q));
+        c.classList.toggle('hide', !ok);
+        if (ok) n++;
+      });
+      const count = n / 2;
+      document.getElementById('rc').textContent = count;
+      document.getElementById('rc2').textContent = count;
+      document.getElementById('nr').classList.toggle('show', count === 0);
+      document.getElementById('lm-wrap').style.display = count === 0 ? 'none' : '';
+      renderActiveTags();
+    }
+
+    function setChip(grp, val, el) {
+      el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+      el.classList.add('on');
+      F[grp] = val;
+      applyFilters();
+    }
+    document.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => setChip('cat', b.dataset.cat, b)));
+    document.querySelectorAll('[data-status]').forEach(b => b.addEventListener('click', () => setChip('status', b.dataset.status, b)));
+    document.querySelectorAll('[data-loc]').forEach(b => b.addEventListener('click', () => setChip('loc', b.dataset.loc, b)));
+    document.getElementById('srch').addEventListener('input', function() {
+      F.q = this.value.toLowerCase().trim();
+      applyFilters()
+    });
+
+    function renderActiveTags() {
+      const w = document.getElementById('active-tags'),
+        r = document.getElementById('active-row');
+      w.innerHTML = '';
+      const tags = [];
+      if (F.cat !== 'all') tags.push({
+        k: 'cat',
+        l: F.cat
+      });
+      if (F.status !== 'all') tags.push({
+        k: 'status',
+        l: F.status
+      });
+      if (F.loc !== 'all') tags.push({
+        k: 'loc',
+        l: F.loc
+      });
+      if (F.q) tags.push({
+        k: 'q',
+        l: `"${F.q}"`
+      });
+      r.classList.toggle('show', tags.length > 0);
+      tags.forEach(t => {
+        const s = document.createElement('span');
+        s.className = 'atag';
+        s.innerHTML = `${t.l}
+			<button onclick="clearOne('${t.k}')">
+				<i class="bi bi-x"></i>
+			</button>`;
+        w.appendChild(s);
+      });
+    }
+
+    function clearOne(k) {
+      if (k === 'q') {
+        F.q = '';
+        document.getElementById('srch').value = '';
+      } else {
+        F[k] = 'all';
+        const m = {
+          cat: 'cg-cat',
+          status: 'cg-status',
+          loc: 'cg-loc'
+        };
+        const cg = document.getElementById(m[k]);
+        cg.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+        cg.querySelector(`[data-${k}="all"]`).classList.add('on');
+      }
+      applyFilters();
+    }
+
+    function resetAll() {
+      F = {
+        cat: 'all',
+        status: 'all',
+        loc: 'all',
+        q: ''
+      };
+      document.getElementById('srch').value = '';
+      document.querySelectorAll('.chip').forEach(c => {
+        const a = c.dataset.cat || c.dataset.status || c.dataset.loc;
+        if (a) c.classList.toggle('on', a === 'all');
+      });
+      applyFilters();
+    }
+    // View toggle
+    document.getElementById('btn-gv').addEventListener('click', () => {
+      gv.classList.remove('hide');
+      lv.classList.remove('show');
+      document.getElementById('btn-gv').classList.add('on');
+      document.getElementById('btn-lv').classList.remove('on')
+    });
+    document.getElementById('btn-lv').addEventListener('click', () => {
+      lv.classList.add('show');
+      gv.classList.add('hide');
+      document.getElementById('btn-lv').classList.add('on');
+      document.getElementById('btn-gv').classList.remove('on')
+    });
+  </script>
+</body>
+</html>
