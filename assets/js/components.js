@@ -6,23 +6,22 @@
 const NAV_HTML = `
 <nav class="navbar" id="main-nav">
   <a href="index.html" class="nav-logo">
-    <div class="nav-logo-mark">DH</div>
-    <div class="nav-logo-text">
-      <div class="name">DOMA</div>
-      <div class="sub">Holding Group</div>
+
+    <div class="nav-logo">
+   <img src="assets/images/logo.png" alt="DOMA Holding " style="height:60px;">
     </div>
   </a>
   <div class="nav-links">
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
     <a href="projects.html">Projects</a>
-    <a href="project-status.html">Status</a>
+  
     <a href="services.html">Services</a>
     <a href="blog.html">Blog</a>
     <a href="contact.html">Contact</a>
   </div>
   <div class="nav-cta">
-    <a href="contact.html" class="btn btn-outline btn-sm">Invest With Us</a>
+ 
     <a href="contact.html" class="btn btn-gold btn-sm">Get In Touch</a>
   </div>
   <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
@@ -34,7 +33,7 @@ const NAV_HTML = `
   <a href="index.html">Home</a>
   <a href="about.html">About</a>
   <a href="projects.html">Projects</a>
-  <a href="project-status.html">Status</a>
+
   <a href="services.html">Services</a>
   <a href="blog.html">Blog</a>
   <a href="contact.html">Contact</a>
