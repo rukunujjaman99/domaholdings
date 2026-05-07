@@ -1567,7 +1567,7 @@ textarea.form-control {
 }
 .cta-content h2 {
   font-family: var(--f-display);
-  font-size: clamp(28px, 4vw, 52px);
+  font-size: clamp(28px, 4vw, 40px);
   font-weight: 800;
   margin-bottom: 14px;
 }
@@ -2436,7 +2436,7 @@ textarea.form-control {
 }
 .about-img-wrap {
   width: 100%;
-  aspect-ratio: 4/3;
+ height: 100%;
   background: linear-gradient(135deg, var(--navy-dk), var(--card2));
   border: 1px solid var(--border-sub);
   border-radius: var(--r-xl);
@@ -5328,3 +5328,78 @@ textarea.form-control {
 
 
 /* contact page css end */
+
+
+
+/* partners section */
+
+/* ─────────────────────────────────────────────────────────
+   PARTNERS LOGOS
+───────────────────────────────────────────────────────── */
+.partners-section {
+  padding: 60px 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.partners-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey);
+  margin-bottom: 32px;
+}
+
+.partners-track-wrap { overflow: hidden; position: relative; }
+.partners-track-wrap::before,
+.partners-track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+.partners-track-wrap::before { left: 0; background: linear-gradient(90deg, var(--bg-dark), transparent); }
+.partners-track-wrap::after  { right: 0; background: linear-gradient(-90deg, var(--bg-dark), transparent); }
+
+.partners-track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+  animation: scroll-track 28s linear infinite;
+}
+
+.partners-track:hover { animation-play-state: paused; }
+
+@keyframes scroll-track {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.partner-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.45);
+  transition: var(--transition-fast);
+  cursor: default;
+}
+
+.partner-logo:hover {
+  color: var(--white);
+  border-color: rgba(188,132,43,0.3);
+  background: var(--gold-pale);
+}
+
+.partner-logo i { color: var(--gold); font-size: 1rem; }

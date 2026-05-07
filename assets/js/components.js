@@ -46,8 +46,10 @@ const FOOTER_HTML = `
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="nav-logo">
-          <div class="nav-logo-mark">DH</div>
-          <div class="nav-logo-text"><div class="name">DOMA</div><div class="sub">Holding Group</div></div>
+    
+          <div class="nav-logo-text">
+            <img src="assets/images/logo.png" alt="DOMA Holding " style="height:60px;">
+          </div>
         </a>
         <p>A diversified holding group with strategic investments across real estate, energy, technology, and infrastructure — building tomorrow's economy today.</p>
         <div class="footer-socials">
