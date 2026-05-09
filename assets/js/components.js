@@ -97,7 +97,7 @@ const FOOTER_HTML = `
     </div>
     <div class="footer-bottom">
       <p>&copy; 2025 <span>DOMA Holding Group</span>. All rights reserved.</p>
-      <p>Designed with <span>♦</span> for Growth &amp; Trust</p>
+      <p>Designed with <span>♦</span> Rukunujjaman</p>
     </div>
   </div>
 </footer>`;
